@@ -1,0 +1,10 @@
+# Environment variables (contains secrets)
+.env
+
+# Docker volumes
+pgdata/
+opdata/
+
+# OS files
+.DS_Store
+Thumbs.db

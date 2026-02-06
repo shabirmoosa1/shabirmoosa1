@@ -1,0 +1,14 @@
+:80 {
+	log
+
+	route /hocuspocus* {
+		reverse_proxy hocuspocus:1234
+	}
+
+	reverse_proxy ${APP_HOST}:8080 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-For {remote_host}
+	}
+
+	file_server
+}
